@@ -1,0 +1,6 @@
+{
+  "name": "RTP Live Gacor Lengkap",
+  "description": "Katalog RTP Live Gacor lengkap dari 25 provider dan ribuan game slot beserta pola spin, jam gacor, volatilitas, dan rekomendasi bet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

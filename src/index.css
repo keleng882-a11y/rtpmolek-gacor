@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Outfit", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.soft-pearl-canvas {
+  background-color: #04142e;
+  background-image:
+    radial-gradient(circle at 14% 4%, rgba(0, 152, 240, 0.22), transparent 42%),
+    radial-gradient(circle at 86% 10%, rgba(255, 160, 0, 0.14), transparent 38%),
+    radial-gradient(circle at 50% 60%, rgba(0, 96, 192, 0.16), transparent 55%),
+    linear-gradient(180deg, #051838 0%, #04142e 45%, #031026 100%);
+}
+
+.soft-grid-surface {
+  background-color: #081d42;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(180deg, #0a234f 0%, #061838 100%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+/* Subtle horizontal scrollbar for mobile provider strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes jackpotSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  55% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes coinFall {
+  0% {
+    transform: translate3d(0, -24px, 0) rotateY(0deg) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--coin-drift, 10px), 320px, 0) rotateY(540deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes sparklePop {
+  0%, 100% {
+    transform: scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.1) rotate(45deg);
+    opacity: 0.95;
+  }
+  75% {
+    transform: scale(0.7) rotate(90deg);
+    opacity: 0.4;
+  }
+}
+
+@keyframes jackpotPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes heroLightningA {
+  0%, 100% { opacity: 0; }
+  8% { opacity: 0.95; }
+  11% { opacity: 0.15; }
+  14% { opacity: 1; }
+  22% { opacity: 0; }
+  58% { opacity: 0; }
+  61% { opacity: 0.72; }
+  65% { opacity: 0; }
+}
+
+@keyframes heroLightningB {
+  0%, 100% { opacity: 0.15; }
+  26% { opacity: 0.12; }
+  30% { opacity: 1; }
+  33% { opacity: 0.25; }
+  36% { opacity: 0.95; }
+  45% { opacity: 0.08; }
+  78% { opacity: 0.85; }
+  84% { opacity: 0.1; }
+}
+
+@keyframes heroLightningC {
+  0%, 100% { opacity: 0; }
+  42% { opacity: 0; }
+  46% { opacity: 0.85; }
+  49% { opacity: 0.18; }
+  53% { opacity: 0.9; }
+  60% { opacity: 0; }
+}
+
+@keyframes heroFlash {
+  0%, 100% { opacity: 0.08; }
+  9% { opacity: 0.34; }
+  15% { opacity: 0.12; }
+  31% { opacity: 0.38; }
+  38% { opacity: 0.1; }
+  62% { opacity: 0.26; }
+  70% { opacity: 0.08; }
+}
+
+@keyframes heroAura {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.04); }
+}
+
+@keyframes heroSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  20% { opacity: 0.8; }
+  55% { transform: translateX(360%) skewX(-20deg); opacity: 0.7; }
+  100% { transform: translateX(360%) skewX(-20deg); opacity: 0; }
+}
+
+@keyframes heroMote {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.9; }
+  75% { opacity: 0.65; }
+  100% { transform: translate3d(14px, -110px, 0) scale(1.15); opacity: 0; }
+}
+
+.animate-jackpot-sweep {
+  animation: jackpotSweep 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-coin-fall {
+  animation: coinFall var(--coin-dur, 2.8s) linear infinite;
+}
+
+.animate-sparkle-pop {
+  animation: sparklePop 2.2s ease-in-out infinite;
+}
+
+.animate-jackpot-pulse {
+  animation: jackpotPulse 1.8s ease-in-out infinite;
+}
+
+.animate-lightning-a {
+  animation: heroLightningA 4.6s ease-in-out infinite;
+}
+
+.animate-lightning-b {
+  animation: heroLightningB 3.9s ease-in-out infinite;
+}
+
+.animate-lightning-c {
+  animation: heroLightningC 5.4s ease-in-out infinite;
+}
+
+.animate-hero-flash {
+  animation: heroFlash 4.6s ease-in-out infinite;
+}
+
+.animate-hero-aura {
+  animation: heroAura 3.4s ease-in-out infinite;
+}
+
+.animate-hero-sweep {
+  animation: heroSweep 6.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-hero-mote {
+  animation: heroMote var(--mote-dur, 4.8s) ease-out infinite;
+}
+
+.game-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: 220px 360px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-jackpot-sweep,
+  .animate-coin-fall,
+  .animate-sparkle-pop,
+  .animate-jackpot-pulse,
+  .animate-lightning-a,
+  .animate-lightning-b,
+  .animate-lightning-c,
+  .animate-hero-flash,
+  .animate-hero-aura,
+  .animate-hero-sweep,
+  .animate-hero-mote {
+    animation: none;
+  }
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 144, 240, 0.35) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 144, 240, 0.35);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 160, 0, 0.75);
+}
